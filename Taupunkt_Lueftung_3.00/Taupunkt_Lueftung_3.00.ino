@@ -211,7 +211,7 @@ void loop()
 	);
 	displayValuesPageAvg(avgMp);
 
-	static unsigned int stateTimeSeconds = 1;  // Run time of the actual state.
+	static unsigned long stateTimeSeconds = 0;  // Run time of the actual state.
 	static bool isFanOn = false;
 	bool hasStateChanged = false;
 	bool isStateOnHold = false;
@@ -325,7 +325,7 @@ void displayValuesPageAvg(const MeasurePoint measurePoint)
 	wdt_reset();    // Watchdog zurücksetzen
 }
 
-void displayStatPage(float deltaDP, unsigned int stateTimeMinutes, bool isFanOn, bool isStateOnHold)
+void displayStatPage(float deltaDP, unsigned long stateTimeMinutes, bool isFanOn, bool isStateOnHold)
 {
 	lcd.clear();
 	lcd.setCursor(0, 0);
@@ -350,7 +350,7 @@ void displayStatPage(float deltaDP, unsigned int stateTimeMinutes, bool isFanOn,
 	lcd.print("T: ");
 
 	char buf[sizeof "999999"] = "";
-	snprintf(buf, sizeof buf, "%u", stateTimeMinutes);
+	snprintf(buf, sizeof buf, "%lu", stateTimeMinutes);
 	lcd.print(String(buf));
 
 	lcd.print(" ");

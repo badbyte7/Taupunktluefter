@@ -3,7 +3,7 @@ float calculateFanState(
 	bool *isFanOn_,
 	bool *hasStateChanged_,
 	bool *isStateOnHold_,
-	unsigned int *stateTimeSeconds_
+	unsigned long *stateTimeSeconds_
 )
 {
 	float deltaDP = measurePoint_.dewPointI - measurePoint_.dewPointO;
