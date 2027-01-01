@@ -145,6 +145,8 @@ TEST(permanent_sensor_error_reboots_with_fan_off)
 	CHECK(reboots([] { makeMeasurement(); }));
 	CHECK(!isFanPinOn());
 	CHECK(count(sdContent, "Sensor error: hI=NAN") == 1);
+	CHECK(count(lcd.lines[0], "Sensor error:") == 1);
+	CHECK(count(lcd.lines[1], "hI=NAN") == 1);
 }
 
 TEST(sensor_error_at_start_reboots_with_fan_off)
@@ -153,6 +155,8 @@ TEST(sensor_error_at_start_reboots_with_fan_off)
 	pins[FAN_PIN] = FAN_ON;
 	CHECK(reboots([] { checkSensors(); }));
 	CHECK(!isFanPinOn());
+	CHECK(count(sdContent, "reboot error") == 1);
+	CHECK(count(lcd.lines[0], "Reboot due to error") == 1);
 }
 
 TEST(average_ignores_unused_entries)

@@ -60,11 +60,12 @@ static void handleErrorResult(
 	delay(3000);
 	wdt_reset();
 
+	// Log first, because this overwrites the display.
+	writeMsgToSD(String(F(";;;;;;;;;reboot error;")));
+
 	lcd.clear();
 	lcd.setCursor(0, 0);
 	lcd.print(F("Reboot due to error"));
-
-	writeMsgToSD(String(F(";;;;;;;;;reboot error;")));
 
 	// Wait for watchdog.
 	while (1)
@@ -92,19 +93,20 @@ MeasurePoint makeMeasurement()
 		return mp;
 	}
 
-	lcd.clear();
-	lcd.setCursor(0, 0);
-	lcd.print(F("Sensor error: "));
-	lcd.setCursor(0, 1);
-	lcd.print(error);
+	// Turn fan off.
+	digitalWrite(FAN_PIN, FAN_OFF);
 
+	// Log first, because this overwrites the display.
 	String msg(F(";;;;;;;;;Sensor error: "));
 	msg.concat(error);
 	msg.concat(F(";"));
 	writeMsgToSD(msg);
 
-	// Turn fan off.
-	digitalWrite(FAN_PIN, FAN_OFF);
+	lcd.clear();
+	lcd.setCursor(0, 0);
+	lcd.print(F("Sensor error: "));
+	lcd.setCursor(0, 1);
+	lcd.print(error);
 
 	// Display time
 	delay(3000);
