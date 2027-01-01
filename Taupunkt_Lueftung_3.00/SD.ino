@@ -33,7 +33,7 @@ bool checkSD()
 	{
 		lcd.print(F("SD card found."));
 
-		#if IS_SERIAL_DEBUG_ENABLED
+		#if IS_USB_DEBUG_ENABLED
 			Serial.println(F("SD card: OK"));
 		#endif
 
@@ -49,7 +49,7 @@ bool checkSD()
 	{
 		lcd.print(F("SD card not found!"));
 
-		#if IS_SERIAL_DEBUG_ENABLED
+		#if IS_USB_DEBUG_ENABLED
 			Serial.println(F("SD card: ERROR"));
 		#endif
 
