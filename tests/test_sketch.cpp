@@ -123,9 +123,17 @@ TEST(sensor_limits)
 	CHECK(checkSensorValuesI(mp) == "hI>100 tI>80 ");
 	CHECK(checkSensorValuesO(mp) == "hO<1 tO<-40 ");
 
+	mp = {-41, 81, 0, 101, 0, 0};
+	CHECK(checkSensorValuesI(mp) == "hI<1 tI<-40 ");
+	CHECK(checkSensorValuesO(mp) == "hO>100 tO>80 ");
+
 	mp = {15, NAN, NAN, 50, 0, 0};
 	CHECK(checkSensorValuesI(mp) == "hI=NAN ");
 	CHECK(checkSensorValuesO(mp) == "tO=NAN ");
+
+	mp = {NAN, 5, 60, NAN, 0, 0};
+	CHECK(checkSensorValuesI(mp) == "tI=NAN ");
+	CHECK(checkSensorValuesO(mp) == "hO=NAN ");
 }
 
 TEST(failed_read_is_repeated)
