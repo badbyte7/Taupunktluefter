@@ -64,9 +64,12 @@ float calculateFanState(
 
 static bool calculateFanState(float tI_, float tO_, float deltaDP_, bool isFanOn_)
 {
-	if (tI_ < TEMP_I_MIN )
+	// If the fan is off, it has to be a bit warmer to turn it on again.
+	float tempHysteresis = isFanOn_ ? 0.0 : TEMP_HYSTERESE;
+
+	if (tI_ < TEMP_I_MIN + tempHysteresis)
 		return false;
-	if (tO_ < TEMP_O_MIN )
+	if (tO_ < TEMP_O_MIN + tempHysteresis)
 		return false;
 	if (SWITCH_OFF_LIMIT + HYSTERESE < deltaDP_)
 		return true;

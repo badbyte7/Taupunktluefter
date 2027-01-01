@@ -61,6 +61,7 @@
 #define HYSTERESE             2.0   // Minimaler Unterschied + Hysterese ergibt den Einschaltpunkt.
 #define TEMP_I_MIN            10.0  // Minimale Innentemperatur, bei der die Lüftung nicht mehr aktiviert wird.
 #define TEMP_O_MIN           -10.0  // Minimale Außentemperatur, bei der die Lüftung nicht mehr aktiviert wird.
+#define TEMP_HYSTERESE        1.0   // Minimale Temperatur + Hysterese ergibt die Temperatur, ab der wieder eingeschaltet wird.
 
 #define RING_BUFFER_SIZE      8     // Size of the ring buffer.
 #define SENSOR_READ_ATTEMPTS  3     // Number of attempts to read valid sensor values, before rebooting.
