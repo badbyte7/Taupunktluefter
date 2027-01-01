@@ -338,7 +338,7 @@ TEST(program_runs_without_sd_card)
 
 TEST(program_keeps_display_and_watchdog_ok_in_frost)
 {
-	setAir(-5, 88, -9, 100);
+	setAir(-12.5, 88, -25.5, 100);
 	setup();
 	runLoopFor(30 * MINUTE);
 	CHECK(!isFanPinOn());

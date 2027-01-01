@@ -96,10 +96,10 @@ struct LiquidCrystal_I2C
 		lines[row][col++] = c_ == 0 ? '*' : c_ == 1 ? '|' : c_;
 	}
 	void print(const std::string &s_) { for (char c : s_) write(c); }
-	void print(double value_)
+	void print(double value_, int precision_ = 2)
 	{
 		char buf[32];
-		snprintf(buf, sizeof buf, "%.2f", value_);
+		snprintf(buf, sizeof buf, "%.*f", precision_, value_);
 		print(std::string(buf));
 	}
 	template <class T> void println(const T &v_) { print(v_); write('\r'); write('\n'); }

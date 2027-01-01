@@ -268,7 +268,7 @@ void displaySensorValues(const MeasurePoint &mp_)
 	lcd.write((uint8_t)0); // Special char °
 	lcd.write(('C'));
 	lcd.write((uint8_t)1); // Special char |
-	lcd.print(mp_.humidityI);
+	lcd.print(mp_.humidityI, 1);
 	lcd.print(F(" %"));
 
 	lcd.setCursor(0, 1);
@@ -277,7 +277,7 @@ void displaySensorValues(const MeasurePoint &mp_)
 	lcd.write((uint8_t)0); // Special char °C
 	lcd.write(('C'));
 	lcd.write((uint8_t)1); // Special char |
-	lcd.print(mp_.humidityO);
+	lcd.print(mp_.humidityO, 1);
 	lcd.print(F(" %"));
 
 	lcd.setCursor(0, 2);
@@ -307,7 +307,7 @@ void displayValuesPageAvg(const MeasurePoint measurePoint)
 	lcd.write((uint8_t)0); // Special char °
 	lcd.write(('C'));
 	lcd.write((uint8_t)1); // Special char |
-	lcd.print(measurePoint.humidityI);
+	lcd.print(measurePoint.humidityI, 1);
 	lcd.print(F(" %"));
 
 	lcd.setCursor(0, 1);
@@ -316,7 +316,7 @@ void displayValuesPageAvg(const MeasurePoint measurePoint)
 	lcd.write((uint8_t)0); // Special char °C
 	lcd.write(('C'));
 	lcd.write((uint8_t)1); // Special char |
-	lcd.print(measurePoint.humidityO);
+	lcd.print(measurePoint.humidityO, 1);
 	lcd.print(F(" %"));
 
 	lcd.setCursor(0, 2);
