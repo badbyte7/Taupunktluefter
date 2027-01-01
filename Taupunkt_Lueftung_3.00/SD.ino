@@ -167,7 +167,7 @@ void logValuesToSD(const MeasurePoint &mp_, bool isRelaisOn_, bool hasStateChang
 		}
 	}
 
-	char buf[sizeof "0.1"];
+	char buf[sizeof "-100.0"];
 	String dataLogStr = "";
 
 	dtostrf(mp_.temperatureI, 2, 1, buf);
