@@ -19,9 +19,7 @@ def read(path):
     code = path.read_text()
     # Use the type sizes of the AVR, to also find overflows.
     code = code.replace("unsigned long", "uint32_t").replace("unsigned int", "uint16_t")
-    code = code.replace("%lu", "%u")
-    # AVR assembler
-    return re.sub(r"asm volatile[^;]*;", "abort();", code)
+    return code.replace("%lu", "%u")
 
 
 def merge(sketch):

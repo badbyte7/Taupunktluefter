@@ -252,12 +252,6 @@ void loop()
 }
 
 
-// Restart program, but not sensors or lcd.
-void restartProgram()
-{
-	asm volatile ("  jmp 0");
-}
-
 void displaySensorValues(const MeasurePoint &mp_)
 {
 	// Display values to LCD.

@@ -99,10 +99,6 @@ unsigned int getMinutesOfDay() {
 	return _now.hour * 60 + _now.minute;
 }
 
-unsigned int getSecondsOfDay() {
-	return _now.hour * 3600 + _now.minute * 60 + _now.second;
-}
-
 bool isFirstDaySinceStart() {
 	return _isFirstDaySinceStart;
 }
