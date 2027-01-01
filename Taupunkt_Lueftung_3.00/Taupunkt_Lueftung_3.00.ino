@@ -30,6 +30,10 @@
 #define IS_LOGGING_ENABLED    1
 #define IS_USB_DEBUG_ENABLED  0
 
+// Cut the power of the sensors on read errors. ATTENTION: VCC of both sensors
+// has to be connected to DHT_POWER_PIN instead of 5V!
+#define IS_SENSOR_RESET_ENABLED 0
+
 #if IS_LOGGING_ENABLED && IS_RTC_ENABLED == 0
 # error "Logging is enabled, but RTC is disabled!"
 #endif
@@ -85,6 +89,7 @@ Ds1302::DateTime setTimeStruct = {
 #define FAN_PIN 6
 #define DHT_PIN_I  5
 #define DHT_PIN_O  4
+#define DHT_POWER_PIN 2 // Only used, if IS_SENSOR_RESET_ENABLED is set.
 
 #define DHTTYPE_I  DHT22
 #define DHTTYPE_O  DHT22
@@ -116,6 +121,12 @@ void setup()
 
 	// Turn off fan pin.
 	digitalWrite(FAN_PIN, FAN_OFF);
+
+	#if IS_SENSOR_RESET_ENABLED
+		// Turn on sensors.
+		pinMode(DHT_POWER_PIN, OUTPUT);
+		digitalWrite(DHT_POWER_PIN, HIGH);
+	#endif
 
 	// Init LCD.
 	lcd.init();

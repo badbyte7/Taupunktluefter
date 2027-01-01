@@ -115,6 +115,29 @@ MeasurePoint makeMeasurement()
 		;
 }
 
+#if IS_SENSOR_RESET_ENABLED
+// Reset both sensors by cutting their power.
+static void resetSensors()
+{
+	digitalWrite(DHT_POWER_PIN, LOW);
+
+	// Pull the data pins low too, otherwise they would still power the sensors.
+	// Write first, to not drive the pins high when switching to output.
+	digitalWrite(DHT_PIN_I, LOW);
+	digitalWrite(DHT_PIN_O, LOW);
+	pinMode(DHT_PIN_I, OUTPUT);
+	pinMode(DHT_PIN_O, OUTPUT);
+
+	delay(1000);
+
+	digitalWrite(DHT_POWER_PIN, HIGH);
+
+	// Sets the data pins to input again.
+	dhtI.begin();
+	dhtA.begin();
+}
+#endif
+
 static MeasurePoint readSensorValues()
 {
 	MeasurePoint mp {};
@@ -124,7 +147,12 @@ static MeasurePoint readSensorValues()
 		// The DHT22 needs 2s between two reads. Until then, the library
 		// returns the values of the last read.
 		if (i > 0)
+		{
+			#if IS_SENSOR_RESET_ENABLED
+				resetSensors();
+			#endif
 			delay(2100);
+		}
 
 		wdt_reset();
 
