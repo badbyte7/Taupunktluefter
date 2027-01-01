@@ -47,7 +47,8 @@ float calculateFanState(
 	bool shouldFanBeOn = calculateFanState(
 		measurePoint_.temperatureI,
 		measurePoint_.temperatureO,
-		deltaDP
+		deltaDP,
+		*isFanOn_
 	);
 
 	if (shouldFanBeOn == *isFanOn_)
@@ -72,7 +73,7 @@ float calculateFanState(
 	return deltaDP;
 }
 
-static bool calculateFanState(float tI_, float tO_, float deltaDP_)
+static bool calculateFanState(float tI_, float tO_, float deltaDP_, bool isFanOn_)
 {
 	if (tI_ < TEMP_I_MIN )
 		return false;
@@ -82,4 +83,7 @@ static bool calculateFanState(float tI_, float tO_, float deltaDP_)
 		return true;
 	if (deltaDP_ < SWITCH_OFF_LIMIT)
 		return false;
+
+	// Within the hysteresis: Keep current state.
+	return isFanOn_;
 }
