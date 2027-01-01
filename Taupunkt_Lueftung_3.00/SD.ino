@@ -129,25 +129,35 @@ static bool shouldBeLogged()
 
 void logValuesToSD(const MeasurePoint &mp_, bool isRelaisOn_, bool hasStateChanged_)
 {
+	static bool wasFanOn = false;            // Fan state of the last call.
 	static unsigned int fanStartMinutes = 0; // Start time of fan.
 	static unsigned int fanTime = 0;         // Run time of fan.
+	unsigned int finishedDayFanTime = 0;     // Run time of fan on the day before.
 
 	// Calculation for day summary only.
-	if (isRelaisOn_ == true)
+	if (hasDayChanged())
 	{
-		if (fanStartMinutes <= 0)
+		// If fan was running over midnight, split its run time.
+		if (wasFanOn)
 		{
-			fanStartMinutes = getMinutesOfDay();
-		}
-	}
-	else
-	{
-		if (fanStartMinutes > 0)
-		{
-			fanTime += getMinutesOfDay() - fanStartMinutes;
+			// 24h * 60m = 1440
+			fanTime += 1440 - fanStartMinutes;
 			fanStartMinutes = 0;
 		}
+
+		finishedDayFanTime = fanTime;
+		fanTime = 0;
 	}
+
+	if (isRelaisOn_ && !wasFanOn)
+	{
+		fanStartMinutes = getMinutesOfDay();
+	}
+	else if (!isRelaisOn_ && wasFanOn)
+	{
+		fanTime += getMinutesOfDay() - fanStartMinutes;
+	}
+	wasFanOn = isRelaisOn_;
 
 	#if IS_USB_DEBUG_ENABLED
 		Serial.print(F("hasStateChanged_: "));
@@ -213,22 +223,13 @@ void logValuesToSD(const MeasurePoint &mp_, bool isRelaisOn_, bool hasStateChang
 		// realy a day change.
 		if (isFirstDaySinceStart() == false)
 		{
-			// If fan is running, calculate fan time.
-			if (fanStartMinutes > 0)
-			{
-				// 24h * 60m = 1440
-				fanTime += 1440 - fanStartMinutes;
-			}
-
-			snprintf(fanTimeStr, sizeof fanTimeStr, "%d", fanTime);
+			snprintf(fanTimeStr, sizeof fanTimeStr, "%u", finishedDayFanTime);
 		}
 		else
 		{
 			// No day change.
 			strcpy(fanTimeStr, "0");
 		}
-
-		fanTime = 0;
 	}
 
 	dataLogStr += fanTimeStr;
