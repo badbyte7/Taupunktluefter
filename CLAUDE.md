@@ -53,8 +53,17 @@ Do not change these without asking:
 arduino-cli compile -b arduino:avr:nano Taupunkt_Lueftung_3.00
 ```
 
-Libraries: DHT sensor library, LiquidCrystal I2C, Ds1302, SD. There are no
-automated tests.
+Libraries: DHT sensor library, LiquidCrystal I2C, Ds1302, SD.
+
+## Tests
+
+```sh
+tests/run.py
+```
+
+Builds the real sketch with faked hardware (`tests/fakes`) on the PC, needs only
+`g++` and Python. Run it after each change and add a test for each fixed bug.
+`int` has 32 bit there instead of 16, so overflows of plain `int` are not found.
 
 ## Commits
 
