@@ -109,7 +109,7 @@ bool isFirstDaySinceStart() {
 
 #else
 
-const char *createTimeStamp () { return F("No time available"); }
+const char *createTimeStamp () { return "No time available"; }
 void startRTC() {}
 void getNow() {}
 bool hasDayChanged() { return false; }

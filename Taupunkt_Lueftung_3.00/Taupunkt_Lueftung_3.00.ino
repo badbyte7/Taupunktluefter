@@ -30,7 +30,7 @@
 #define IS_LOGGING_ENABLED    1
 #define IS_USB_DEBUG_ENABLED  0
 
-#if IS_LOGGING_ENABLBED && IS_RTC_ENABLED == 0
+#if IS_LOGGING_ENABLED && IS_RTC_ENABLED == 0
 # error "Logging is enabled, but RTC is disabled!"
 #endif
 
