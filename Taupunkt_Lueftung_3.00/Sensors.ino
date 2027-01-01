@@ -56,7 +56,7 @@ static void handleErrorResult(
 		Serial.println(F(": ERROR"));
 	#endif
 
-	lcd.setCursor(0, lineNumber_ + 2);
+	lcd.setCursor(0, 3); // Last line
 	lcd.print(error_);
 
 	// Kind of reset on DHT on read error.
