@@ -10,8 +10,6 @@
 // 3/2022
 //////////////////////////////////////////////////////////////////////////////
 
-#define IS_LOGGING_ENABLED 1
-
 #if IS_LOGGING_ENABLED
 
 #define LOG_FILE_NAME     F("fan.csv")
@@ -239,6 +237,6 @@ void logValuesToSD(const MeasurePoint &mp_, bool isRelaisOn_, bool hasStateChang
 
 bool checkSD() { return true; }
 void writeMsgToSD(const String &) {}
-void logValuesToSD(const MeassurePoint &, bool , bool ) {}
+void logValuesToSD(const MeasurePoint &, bool , bool ) {}
 
 #endif // IS_LOGGING_ENABLED
