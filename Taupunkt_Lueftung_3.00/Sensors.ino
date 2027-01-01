@@ -9,14 +9,12 @@ void checkSensors()
 	handleErrorResult(
 		checkSensorValuesI(mp),
 		F("Sensor I"),
-		1,
-		DHT_PIN_I
+		1
 	);
 	handleErrorResult(
 		checkSensorValuesO(mp),
 		F("Sensor O"),
-		2,
-		DHT_PIN_O
+		2
 	);
 
 	// Display time
@@ -27,8 +25,7 @@ void checkSensors()
 static void handleErrorResult(
 	const String &error_,
 	const String &sensorName_,
-	int lineNumber_,
-	int dhtPin_
+	int lineNumber_
 )
 {
 	if (error_.length() == 0)
@@ -59,17 +56,9 @@ static void handleErrorResult(
 	lcd.setCursor(0, 3); // Last line
 	lcd.print(error_);
 
-	// Kind of reset on DHT on read error.
-	digitalWrite(dhtPin_, LOW);
-
 	// Display time
 	delay(3000);
 	wdt_reset();
-
-	// Reenable it so it starts writing, but the input will be ignored,
-	// because we wait for the watchdog. Next read after reboot should
-	// succeed.
-	digitalWrite(dhtPin_, HIGH);
 
 	lcd.clear();
 	lcd.setCursor(0, 0);
@@ -86,19 +75,10 @@ MeasurePoint makeMeasurement()
 {
 	MeasurePoint mp = readSensorValues();
 
-	int dhtPin = 0;
 	String error = checkSensorValuesI(mp);
-	if (error.length())
-	{
-		dhtPin = DHT_PIN_I;
-	}
-	else
+	if (error.length() == 0)
 	{
 		error = checkSensorValuesO(mp);
-		if (error.length())
-		{
-			dhtPin = DHT_PIN_O;
-		}
 	}
 
 	if (error.length() == 0)
@@ -125,17 +105,9 @@ MeasurePoint makeMeasurement()
 	// Turn fan off.
 	digitalWrite(FAN_PIN, FAN_OFF);
 
-	// Kind of reset on DHT on read error.
-	digitalWrite(dhtPin, LOW);
-
 	// Display time
 	delay(3000);
 	wdt_reset();
-
-	// Reenable it so it starts writing, but the input will be ignored,
-	// because we wait for the watchdog. Next read after reboot should
-	// succeed.
-	digitalWrite(dhtPin, HIGH);
 
 	// Wait for Watchdog.
 	while(1)
