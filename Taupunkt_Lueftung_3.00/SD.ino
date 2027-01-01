@@ -101,18 +101,13 @@ void writeMsgToSD(const String &msg_)
 static bool shouldBeLogged()
 {
 	// Last save time, to calculate correct interval.
-	static unsigned long lastSaveTime = 0;
-	unsigned long t = millis() / 60000;
+	static unsigned long lastSaveTime = millis();
+	unsigned long t = millis();
 
-	if (lastSaveTime == 0)
-	{
-		lastSaveTime = t;
-	}
-
-	if (t < lastSaveTime + LOG_INTERVAL_MIN)
+	if (t - lastSaveTime < LOG_INTERVAL_MIN * 60000UL)
 	{
 		#if IS_USB_DEBUG_ENABLED
-			Serial.println(F("should not log (t < lastSaveTime + LOG_INTERVAL_MIN)"));
+			Serial.println(F("should not log (t - lastSaveTime < LOG_INTERVAL_MIN)"));
 		#endif
 		return false;
 	}
