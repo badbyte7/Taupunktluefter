@@ -74,12 +74,12 @@ float calculateFanState(
 
 static bool calculateFanState(float tI_, float tO_, float deltaDP_)
 {
-	if (SWITCH_OFF_LIMIT + HYSTERESE < deltaDP_)
-		return true;
-	if (deltaDP_ < SWITCH_OFF_LIMIT)
-		return false;
 	if (tI_ < TEMP_I_MIN )
 		return false;
 	if (tO_ < TEMP_O_MIN )
+		return false;
+	if (SWITCH_OFF_LIMIT + HYSTERESE < deltaDP_)
+		return true;
+	if (deltaDP_ < SWITCH_OFF_LIMIT)
 		return false;
 }
