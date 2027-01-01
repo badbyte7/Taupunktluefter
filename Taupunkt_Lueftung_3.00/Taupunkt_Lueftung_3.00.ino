@@ -55,6 +55,7 @@
 #define CORRECTION_H_I       -11.7  // Korrekturwert Innensensor Luftfeuchtigkeit
 #define CORRECTION_T_O        0.2   // Korrekturwert Außensensor Temperatur
 #define CORRECTION_H_O       -16.0  // Korrekturwert Außensensor Luftfeuchtigkeit
+#define SATURATION_H_O        99.5  // Ab diesem Rohwert ist der Außensensor am Anschlag, es werden 100% angenommen.
 
 #define SWITCH_OFF_LIMIT      1.0   // Minimaler Taupuntunterschied, bei dem das Relais ausschaltet.
 #define HYSTERESE             2.0   // Minimaler Unterschied + Hysterese ergibt den Einschaltpunkt.

@@ -138,6 +138,16 @@ static void resetSensors()
 }
 #endif
 
+// The sensor can't show more than 99.9%. With the negative correction, humid air
+// would look too dry then. The real value is unknown, so assume the worst case.
+static float correctHumidityO(float raw_)
+{
+	if (raw_ >= SATURATION_H_O)
+		return 100.0;
+
+	return raw_ + CORRECTION_H_O;
+}
+
 static MeasurePoint readSensorValues()
 {
 	MeasurePoint mp {};
@@ -159,7 +169,7 @@ static MeasurePoint readSensorValues()
 		// Read sensor values.
 		mp.humidityI = dhtI.readHumidity() + CORRECTION_H_I;
 		mp.temperatureI = dhtI.readTemperature() + CORRECTION_T_I;
-		mp.humidityO = dhtA.readHumidity() + CORRECTION_H_O;
+		mp.humidityO = correctHumidityO(dhtA.readHumidity());
 		mp.temperatureO = dhtA.readTemperature() + CORRECTION_T_O;
 
 		if (checkSensorValuesI(mp).length() == 0 && checkSensorValuesO(mp).length() == 0)
