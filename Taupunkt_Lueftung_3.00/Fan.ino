@@ -8,32 +8,23 @@ float calculateFanState(
 {
 	float deltaDP = measurePoint_.dewPointI - measurePoint_.dewPointO;
 
-#if IS_RTC_ENABLED
-	static unsigned int stateStartSeconds = 0; // Start time of actual state.
+	// Use millis() instead of the RTC, so the hold time also elapses, if the
+	// clock has stopped or is not available.
+	static unsigned long lastMillis = 0;
+	static bool hasEverChanged = false;
 
-	if (hasDayChanged())
-		stateStartSeconds = 0;
-
-	unsigned int nowSecs = getSecondsOfDay();
-	*stateTimeSeconds_ += nowSecs - stateStartSeconds;
+	unsigned long elapsedSeconds = (millis() - lastMillis) / 1000;
+	lastMillis += elapsedSeconds * 1000;
+	*stateTimeSeconds_ += elapsedSeconds;
 
 	#if IS_USB_DEBUG_ENABLED
 		Serial.print(F("stateTimeSeconds: "));
 		Serial.println(*stateTimeSeconds_);
-		Serial.print(F("nowSecs: "));
-		Serial.println(nowSecs);
-		Serial.print(F("stateStartSeconds: "));
-		Serial.println(stateStartSeconds);
-		Serial.print(F(" min: "));
-		Serial.print(getMinutesOfDay());
-		Serial.print(F(" sec: "));
-		Serial.println(getSecondsOfDay());
 	#endif
 
-	stateStartSeconds = nowSecs;
-
+	// The first change after a start is allowed immediately.
 	*isStateOnHold_ = false;
-	if (*stateTimeSeconds_ < MIN_STATE_CHANGE_INTERVAL_MINUTES * 60)
+	if (hasEverChanged && *stateTimeSeconds_ < MIN_STATE_CHANGE_INTERVAL_MINUTES * 60)
 	{
 		*isStateOnHold_ = true;
 		return deltaDP;
@@ -42,7 +33,6 @@ float calculateFanState(
 	#if IS_USB_DEBUG_ENABLED
 		Serial.println(F("onHold = false"));
 	#endif
-#endif // IS_RTC_ENABLED
 
 	bool shouldFanBeOn = calculateFanState(
 		measurePoint_.temperatureI,
@@ -66,9 +56,8 @@ float calculateFanState(
 	*isFanOn_ = shouldFanBeOn;
 	*hasStateChanged_ = true;
 
-#if IS_RTC_ENABLED
 	*stateTimeSeconds_ = 0;
-#endif // IS_RTC_ENABLED
+	hasEverChanged = true;
 
 	return deltaDP;
 }
