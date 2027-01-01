@@ -58,6 +58,7 @@
 #define TEMP_O_MIN           -10.0  // Minimale Außentemperatur, bei der die Lüftung nicht mehr aktiviert wird.
 
 #define RING_BUFFER_SIZE      8     // Size of the ring buffer.
+#define SENSOR_READ_ATTEMPTS  3     // Number of attempts to read valid sensor values, before rebooting.
 
 #define MIN_STATE_CHANGE_INTERVAL_MINUTES 10 // Minimal time in minutes, when the state of the fan is changed.
 

@@ -146,11 +146,24 @@ static MeasurePoint readSensorValues()
 {
 	MeasurePoint mp {};
 
-	// Read sensor values.
-	mp.humidityI = dhtI.readHumidity() + CORRECTION_H_I;
-	mp.temperatureI = dhtI.readTemperature() + CORRECTION_T_I;
-	mp.humidityO = dhtA.readHumidity() + CORRECTION_H_O;
-	mp.temperatureO = dhtA.readTemperature() + CORRECTION_T_O;
+	for (uint8_t i = 0; i < SENSOR_READ_ATTEMPTS; i++)
+	{
+		// The DHT22 needs 2s between two reads. Until then, the library
+		// returns the values of the last read.
+		if (i > 0)
+			delay(2100);
+
+		wdt_reset();
+
+		// Read sensor values.
+		mp.humidityI = dhtI.readHumidity() + CORRECTION_H_I;
+		mp.temperatureI = dhtI.readTemperature() + CORRECTION_T_I;
+		mp.humidityO = dhtA.readHumidity() + CORRECTION_H_O;
+		mp.temperatureO = dhtA.readTemperature() + CORRECTION_T_O;
+
+		if (checkSensorValuesI(mp).length() == 0 && checkSensorValuesO(mp).length() == 0)
+			break;
+	}
 
 	return mp;
 }
